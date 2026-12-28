@@ -68,6 +68,7 @@ body { background: var(--bg); font-family: 'Source Serif 4', Georgia, serif; col
 .section-hdr { display:flex; align-items:center; gap:14px; margin:52px 0 24px; }
 .section-hdr-line { flex:1; height:1px; background:var(--rule); }
 .section-hdr-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+@media (max-width:700px){ .section-hdr-label { white-space:normal; letter-spacing:0.14em; flex:0 1 auto; min-width:0; } .section-hdr-line { flex:1 1 0; min-width:12px; } }
 .section-title { font-family:'Playfair Display',Georgia,serif; font-size:1.65rem; font-weight:600; color:var(--navy); line-height:1.25; margin-bottom:20px; }
 .section-title .num { font-family:'DM Mono',monospace; font-size:11px; background:var(--navy); color:#fff; padding:3px 9px; border-radius:3px; letter-spacing:0.06em; margin-right:10px; vertical-align:middle; }
 
@@ -122,6 +123,29 @@ body { background: var(--bg); font-family: 'Source Serif 4', Georgia, serif; col
 .comparison-table .feature-col { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); font-weight:500; width:22%; }
 .comparison-table .ivig-col { width:39%; }
 .comparison-table .imig-col { width:39%; }
+@media (max-width:700px){
+  table.comparison-table, table.comparison-table tbody, table.comparison-table tr, table.comparison-table td { display:block; width:100%; box-sizing:border-box; }
+  table.comparison-table thead { display:none; }
+  table.comparison-table tr { border:1px solid var(--rule); border-radius:6px; margin:0 0 14px; background:#fff; overflow:hidden; }
+  table.comparison-table td { border-bottom:none; padding:8px 14px; }
+  table.comparison-table td:first-child { padding-top:12px; }
+  table.comparison-table td:last-child { padding-bottom:12px; }
+  table.comparison-table tr:nth-child(even) td { background:transparent; }
+  table.comparison-table td[data-label]:not(:first-child)::before { content:attr(data-label); display:block; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:3px; }
+  table.comparison-table .feature-col, table.comparison-table .ivig-col, table.comparison-table .imig-col { width:100%; }
+}
+
+@media (max-width:700px){
+  div.comparison-table table, div.comparison-table tbody, div.comparison-table tr, div.comparison-table td { display:block; width:100%; box-sizing:border-box; }
+  div.comparison-table thead { display:none; }
+  div.comparison-table tr { border:1px solid var(--rule); border-radius:6px; margin:0 0 14px; background:#fff; overflow:hidden; }
+  div.comparison-table td { border-bottom:none; padding:8px 14px; }
+  div.comparison-table td:first-child { padding-top:12px; }
+  div.comparison-table td:last-child { padding-bottom:12px; }
+  div.comparison-table tr:nth-child(even) td { background:transparent; }
+  div.comparison-table td[data-label]:not(:first-child)::before { content:attr(data-label); display:block; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:3px; }
+}
+
 .col-head-ivig { color:var(--gold-light); }
 .col-head-imig { color:#2a9da6; }
 .advantage { color:#1a5c2e; font-weight:600; }
@@ -667,34 +691,34 @@ html { background: #0f2342; }
     </thead>
     <tbody>
       <tr>
-        <td class="feature-col">IgG concentration</td>
-        <td>5–10% (large volume)</td>
-        <td>16.5% (small volume, 1–5 mL)</td>
+        <td data-label="Feature" class="feature-col">IgG concentration</td>
+        <td data-label="IVIG — Intravenous">5–10% (large volume)</td>
+        <td data-label="IMIG — Intramuscular">16.5% (small volume, 1–5 mL)</td>
       </tr>
       <tr>
-        <td class="feature-col">Serum IgG kinetics</td>
-        <td>Rapid high peak, then 3–4 week decline back toward baseline</td>
-        <td class="advantage">Slower rise, lower peak, sustained steady-state elevation</td>
+        <td data-label="Feature" class="feature-col">Serum IgG kinetics</td>
+        <td data-label="IVIG — Intravenous">Rapid high peak, then 3–4 week decline back toward baseline</td>
+        <td data-label="IMIG — Intramuscular" class="advantage">Slower rise, lower peak, sustained steady-state elevation</td>
       </tr>
       <tr>
-        <td class="feature-col">Administration setting</td>
-        <td>Infusion centre, IV access, medical supervision for hours</td>
-        <td class="advantage">Outpatient IM injection — clinic or practice, monthly</td>
+        <td data-label="Feature" class="feature-col">Administration setting</td>
+        <td data-label="IVIG — Intravenous">Infusion centre, IV access, medical supervision for hours</td>
+        <td data-label="IMIG — Intramuscular" class="advantage">Outpatient IM injection — clinic or practice, monthly</td>
       </tr>
       <tr>
-        <td class="feature-col">Cost per course</td>
-        <td>$10,000–$25,000 per infusion (US); R50,000–100,000 (SA)</td>
-        <td class="advantage">Materials cost approximately $50 per treatment (NBI Intragam, South Africa — repriced from prior below-cost supply). Comparable global product Beriglobin (CSL Behring, Switzerland) is $80 per equivalent dose. Both represent a fraction of IVIG at $10,000–$25,000 per infusion — accessible in resource-limited settings globally.</td>
+        <td data-label="Feature" class="feature-col">Cost per course</td>
+        <td data-label="IVIG — Intravenous">$10,000–$25,000 per infusion (US); R50,000–100,000 (SA)</td>
+        <td data-label="IMIG — Intramuscular" class="advantage">Materials cost approximately $50 per treatment (NBI Intragam, South Africa — repriced from prior below-cost supply). Comparable global product Beriglobin (CSL Behring, Switzerland) is $80 per equivalent dose. Both represent a fraction of IVIG at $10,000–$25,000 per infusion — accessible in resource-limited settings globally.</td>
       </tr>
       <tr>
-        <td class="feature-col">Anxiety burden</td>
-        <td>IV access, clinic environment — significant anxiety for many ASD children</td>
-        <td class="advantage">Less invasive environment; easier for sensory-sensitive patients</td>
+        <td data-label="Feature" class="feature-col">Anxiety burden</td>
+        <td data-label="IVIG — Intravenous">IV access, clinic environment — significant anxiety for many ASD children</td>
+        <td data-label="IMIG — Intramuscular" class="advantage">Less invasive environment; easier for sensory-sensitive patients</td>
       </tr>
       <tr>
-        <td class="feature-col">Regulatory status (ASD)</td>
-        <td>Off-label — not approved for ASD in any jurisdiction</td>
-        <td>Investigational — no published RCT in ASD as of 2024</td>
+        <td data-label="Feature" class="feature-col">Regulatory status (ASD)</td>
+        <td data-label="IVIG — Intravenous">Off-label — not approved for ASD in any jurisdiction</td>
+        <td data-label="IMIG — Intramuscular">Investigational — no published RCT in ASD as of 2024</td>
       </tr>
     </tbody>
   </table>
@@ -827,7 +851,7 @@ html { background: #0f2342; }
       A well-designed controlled pilot trial of IMIG in biomarker-defined
       ASD subgroups would need to address the following:
       <br><br>
-      <strong>Patient selection:</strong> Children aged 3–12 with ASD (DSM-5) and documented
+      <strong>Patient selection:</strong> Prepubertal children aged 3–10 with ASD (DSM-5) (age range subject to ethics committee approval) and documented
       neuroimmune markers — elevated K:T ratio, inflammatory cytokines (IFN-&#947;, TNF-&#945;, IL-6, IL-1&#946;),
       or neural autoantibodies. Two or more biomarker criteria met
       constitutes the immune-derived autism subgroup designation. The <a href="07_Testing_Strategy_Biology_of_Autism.html" style="color:var(--teal);">Testing Strategy</a> page provides the full panel.
@@ -880,22 +904,22 @@ html { background: #0f2342; }
       </thead>
       <tbody>
         <tr>
-          <td><strong>State 1</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">Transcriptional suppression</span></td>
-          <td>NF-&#954;B-mediated CREB inhibition and autoantibody surface receptor jamming. Interneuron structurally and metabolically intact. Gene expression machinery recoverable.</td>
-          <td>Elevated K:T ratio; cytokine elevation (IL-6, TNF-&#945;, IL-1&#946;); autoantibody panel positive; lactate:pyruvate at or below 25</td>
-          <td>IMIG or IVIG — immune clearance is the rate-limiting intervention. Adjunct metabolic protocol running concurrently. Metabolic restoration not the primary constraint.</td>
+          <td data-label="State"><strong>State 1</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">Transcriptional suppression</span></td>
+          <td data-label="Mechanism">NF-&#954;B-mediated CREB inhibition and autoantibody surface receptor jamming. Interneuron structurally and metabolically intact. Gene expression machinery recoverable.</td>
+          <td data-label="Key biomarkers">Elevated K:T ratio; cytokine elevation (IL-6, TNF-&#945;, IL-1&#946;); autoantibody panel positive; lactate:pyruvate at or below 25</td>
+          <td data-label="Primary intervention">IMIG or IVIG — immune clearance is the rate-limiting intervention. Adjunct metabolic protocol running concurrently. Metabolic restoration not the primary constraint.</td>
         </tr>
         <tr>
-          <td><strong>State 2</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">Metabolic exhaustion</span></td>
-          <td>Mitochondrial failure from chronic quinolinic acid calcium overload and NAD⁺ depletion. Gene expression recoverable; energy substrate depleted. Phosphatidylcholine depletion from SAMe insufficiency degrades membrane integrity.</td>
-          <td>Elevated K:T ratio; elevated lactate:pyruvate (&gt;25); low plasma NAD⁺; elevated 8-isoprostane; cytokine elevation</td>
-          <td>IMIG/IVIG + NAD⁺ precursors (NMN or NR) + mitochondrial support + methylation cycle restoration. Consider MSC trophic support for State 2 patients not responding to immune clearance alone. This sequence is a working hypothesis.</td>
+          <td data-label="State"><strong>State 2</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">Metabolic exhaustion</span></td>
+          <td data-label="Mechanism">Mitochondrial failure from chronic quinolinic acid calcium overload and NAD⁺ depletion. Gene expression recoverable; energy substrate depleted. Phosphatidylcholine depletion from SAMe insufficiency degrades membrane integrity.</td>
+          <td data-label="Key biomarkers">Elevated K:T ratio; elevated lactate:pyruvate (&gt;25); low plasma NAD⁺; elevated 8-isoprostane; cytokine elevation</td>
+          <td data-label="Primary intervention">IMIG/IVIG + NAD⁺ precursors (NMN or NR) + mitochondrial support + methylation cycle restoration. Consider MSC trophic support for State 2 patients not responding to immune clearance alone. This sequence is a working hypothesis.</td>
         </tr>
         <tr>
-          <td><strong>State 3</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">Structural loss</span></td>
-          <td>Partial SST-14 interneuron loss from sustained excitotoxicity. A1 astrocyte polarisation removes hevin/SPARCL1, BDNF, and synaptogenic trophic support. A1 state is not permanent — reversal occurs when inflammatory signals are removed (Liddelow et al., Nature 2017).</td>
-          <td>Elevated K:T ratio; low plasma BDNF; elevated lactate:pyruvate; A1 astrocyte markers elevated; reduced hevin/SPARCL1 where measurable</td>
-          <td>IMIG/IVIG + MSC trophic restoration (IGF-1, BDNF, A1→A2 polarisation shift). Immune clearance to halt further loss. Infrastructure protocol as foundation. Longest recovery timeline — but not irreversible.</td>
+          <td data-label="State"><strong>State 3</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">Structural loss</span></td>
+          <td data-label="Mechanism">Partial SST-14 interneuron loss from sustained excitotoxicity. A1 astrocyte polarisation removes hevin/SPARCL1, BDNF, and synaptogenic trophic support. A1 state is not permanent — reversal occurs when inflammatory signals are removed (Liddelow et al., Nature 2017).</td>
+          <td data-label="Key biomarkers">Elevated K:T ratio; low plasma BDNF; elevated lactate:pyruvate; A1 astrocyte markers elevated; reduced hevin/SPARCL1 where measurable</td>
+          <td data-label="Primary intervention">IMIG/IVIG + MSC trophic restoration (IGF-1, BDNF, A1→A2 polarisation shift). Immune clearance to halt further loss. Infrastructure protocol as foundation. Longest recovery timeline — but not irreversible.</td>
         </tr>
       </tbody>
     </table>
@@ -939,34 +963,34 @@ html { background: #0f2342; }
       </thead>
       <tbody>
         <tr>
-          <td><strong>Sulforaphane</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">Highest priority</span></td>
-          <td>Nrf2 activation → GSTP1 upregulation → glutathione conjugation → reduced membrane lipid peroxidation (GPCR coupling restoration). NF-&#954;B suppression → reduced cytokine-driven PDE4 upregulation → longer cAMP signal duration. Blood-brain barrier penetration — acts centrally where the NF-κB-mediated SST-14 transcriptional suppression is occurring.</td>
-          <td>BP1 membrane oxidation; BP4 PDE4 loop; BP3 adenosine axis (via reduced inflammatory ATP demand)</td>
+          <td data-label="Agent"><strong>Sulforaphane</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">Highest priority</span></td>
+          <td data-label="Mechanism target">Nrf2 activation → GSTP1 upregulation → glutathione conjugation → reduced membrane lipid peroxidation (GPCR coupling restoration). NF-&#954;B suppression → reduced cytokine-driven PDE4 upregulation → longer cAMP signal duration. Blood-brain barrier penetration — acts centrally where the NF-κB-mediated SST-14 transcriptional suppression is occurring.</td>
+          <td data-label="Cascade node addressed">BP1 membrane oxidation; BP4 PDE4 loop; BP3 adenosine axis (via reduced inflammatory ATP demand)</td>
         </tr>
         <tr>
-          <td><strong>NAC + Glycine</strong></td>
-          <td>NAC provides cysteine (rate-limiting glutathione precursor). Glycine provides the third glutathione amino acid. Together they restore the glutathione pool depleted by the transsulfuration bottleneck of methylation cycle failure. Glycine is also an NMDA co-agonist — relevant to quinolinic acid NMDA overactivation at SST-14 interneurons.</td>
-          <td>Glutathione restoration; transsulfuration pathway; NMDA receptor co-agonism</td>
+          <td data-label="Agent"><strong>NAC + Glycine</strong></td>
+          <td data-label="Mechanism target">NAC provides cysteine (rate-limiting glutathione precursor). Glycine provides the third glutathione amino acid. Together they restore the glutathione pool depleted by the transsulfuration bottleneck of methylation cycle failure. Glycine is also an NMDA co-agonist — relevant to quinolinic acid NMDA overactivation at SST-14 interneurons.</td>
+          <td data-label="Cascade node addressed">Glutathione restoration; transsulfuration pathway; NMDA receptor co-agonism</td>
         </tr>
         <tr>
-          <td><strong>NMN or NR</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">(NAD⁺ precursors)</span></td>
-          <td>Direct NAD⁺ precursor supplementation restores the mitochondrial energy substrate depleted by IDO1 overactivation and consumed by mitochondrial stress responses. Particularly important for State 2 patients where NAD⁺ depletion has reached the level of compromising tonic SST-14 interneuron firing.</td>
-          <td>NAD⁺ depletion; mitochondrial ATP production; State 2 metabolic exhaustion</td>
+          <td data-label="Agent"><strong>NMN or NR</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">(NAD⁺ precursors)</span></td>
+          <td data-label="Mechanism target">Direct NAD⁺ precursor supplementation restores the mitochondrial energy substrate depleted by IDO1 overactivation and consumed by mitochondrial stress responses. Particularly important for State 2 patients where NAD⁺ depletion has reached the level of compromising tonic SST-14 interneuron firing.</td>
+          <td data-label="Cascade node addressed">NAD⁺ depletion; mitochondrial ATP production; State 2 metabolic exhaustion</td>
         </tr>
         <tr>
-          <td><strong>Magnesium</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">(glycinate or malate)</span></td>
-          <td>Essential cofactor for carbonic anhydrase (gastric HCl production), AHCY (SAH clearance), myokinase salvage (2ADP→ATP+AMP), and PKA-mediated phosphorylation. Addresses the adenine nucleotide pool at three breaking points simultaneously. Glycinate form provides additional glycine for glutathione synthesis.</td>
-          <td>BP2 GTP pool; BP3 AC substrate; BP5 PKA phosphorylation; gastric pH restoration</td>
+          <td data-label="Agent"><strong>Magnesium</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">(glycinate or malate)</span></td>
+          <td data-label="Mechanism target">Essential cofactor for carbonic anhydrase (gastric HCl production), AHCY (SAH clearance), myokinase salvage (2ADP→ATP+AMP), and PKA-mediated phosphorylation. Addresses the adenine nucleotide pool at three breaking points simultaneously. Glycinate form provides additional glycine for glutathione synthesis.</td>
+          <td data-label="Cascade node addressed">BP2 GTP pool; BP3 AC substrate; BP5 PKA phosphorylation; gastric pH restoration</td>
         </tr>
         <tr>
-          <td><strong>Luteolin-PC</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">(phosphatidylcholine complex)</span></td>
-          <td>Luteolin targets both NF-&#954;B (reducing cytokine-driven SST-14 transcriptional suppression) and CD38 (the primary NAD⁺-consuming enzyme during immune activation). The phosphatidylcholine complex improves bioavailability and provides PC directly — the SAMe-dependent mitochondrial membrane phospholipid that SAMe depletion has reduced.</td>
-          <td>NF-&#954;B / CREB suppression; NAD⁺ conservation; mitochondrial membrane integrity</td>
+          <td data-label="Agent"><strong>Luteolin-PC</strong><br><span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text-light);">(phosphatidylcholine complex)</span></td>
+          <td data-label="Mechanism target">Luteolin targets both NF-&#954;B (reducing cytokine-driven SST-14 transcriptional suppression) and CD38 (the primary NAD⁺-consuming enzyme during immune activation). The phosphatidylcholine complex improves bioavailability and provides PC directly — the SAMe-dependent mitochondrial membrane phospholipid that SAMe depletion has reduced.</td>
+          <td data-label="Cascade node addressed">NF-&#954;B / CREB suppression; NAD⁺ conservation; mitochondrial membrane integrity</td>
         </tr>
         <tr>
-          <td><strong>Tributyrin / Butyrate</strong></td>
-          <td>Butyrate is an HDAC inhibitor, proposed to help keep the somatostatin promoter (CRE) accessible, and an NF-&#954;B suppressor produced by commensal gut bacteria from dietary fiber. It reduces the gut-origin inflammatory signal feeding systemic immune activation, calms microglial reactivity, and supports intestinal barrier integrity — reducing LPS translocation that maintains the cytokine burden driving both IDO1 and NF-&#954;B CREB suppression.</td>
-          <td>Gut barrier integrity; LPS translocation; NF-&#954;B suppression; microglial calming</td>
+          <td data-label="Agent"><strong>Tributyrin / Butyrate</strong></td>
+          <td data-label="Mechanism target">Butyrate is an HDAC inhibitor, proposed to help keep the somatostatin promoter (CRE) accessible, and an NF-&#954;B suppressor produced by commensal gut bacteria from dietary fiber. It reduces the gut-origin inflammatory signal feeding systemic immune activation, calms microglial reactivity, and supports intestinal barrier integrity — reducing LPS translocation that maintains the cytokine burden driving both IDO1 and NF-&#954;B CREB suppression.</td>
+          <td data-label="Cascade node addressed">Gut barrier integrity; LPS translocation; NF-&#954;B suppression; microglial calming</td>
         </tr>
       </tbody>
     </table>
@@ -1002,29 +1026,29 @@ html { background: #0f2342; }
       </thead>
       <tbody>
         <tr>
-          <td><strong>Primary mechanism</strong></td>
-          <td>IgG-mediated immunomodulation: neutralises pathological autoantibodies against SST-14 interneuron surface proteins; suppresses pro-inflammatory cytokine production (IFN-&#947;, TNF-&#945;, IL-6, IL-1&#946;); modulates NK cell and T-cell activation profiles; reduces the cytokine load driving both IDO1 excitotoxic arm and NF-&#954;B transcriptional suppression arm of SST-14 silencing.</td>
-          <td>Paracrine trophic support: MSCs do not engraft or replace neurons. They secrete IGF-1, BDNF, hepatocyte growth factor, and prostaglandin E2. They also shift astrocyte polarisation from A1 reactive toward A2 homeostatic — restoring hevin/SPARCL1 and synaptogenic support. Anti-inflammatory through IDO and PGE2 secretion, not through IgG-mediated mechanisms.</td>
+          <td data-label="Feature"><strong>Primary mechanism</strong></td>
+          <td data-label="IMIG / IVIG">IgG-mediated immunomodulation: neutralises pathological autoantibodies against SST-14 interneuron surface proteins; suppresses pro-inflammatory cytokine production (IFN-&#947;, TNF-&#945;, IL-6, IL-1&#946;); modulates NK cell and T-cell activation profiles; reduces the cytokine load driving both IDO1 excitotoxic arm and NF-&#954;B transcriptional suppression arm of SST-14 silencing.</td>
+          <td data-label="MSC Therapy">Paracrine trophic support: MSCs do not engraft or replace neurons. They secrete IGF-1, BDNF, hepatocyte growth factor, and prostaglandin E2. They also shift astrocyte polarisation from A1 reactive toward A2 homeostatic — restoring hevin/SPARCL1 and synaptogenic support. Anti-inflammatory through IDO and PGE2 secretion, not through IgG-mediated mechanisms.</td>
         </tr>
         <tr>
-          <td><strong>State indication</strong></td>
-          <td>State 1 (primary); State 2 (primary + metabolic support); State 3 (combined with MSC)</td>
-          <td>State 2 (second step, if the response to immunoglobulin is incomplete); State 3 (primary addition — trophic restoration for interneuron populations that have lost their BDNF and synaptogenic environment)</td>
+          <td data-label="Feature"><strong>State indication</strong></td>
+          <td data-label="IMIG / IVIG">State 1 (primary); State 2 (primary + metabolic support); State 3 (combined with MSC)</td>
+          <td data-label="MSC Therapy">State 2 (second step, if the response to immunoglobulin is incomplete); State 3 (primary addition — trophic restoration for interneuron populations that have lost their BDNF and synaptogenic environment)</td>
         </tr>
         <tr>
-          <td><strong>What it does not address</strong></td>
-          <td>Does not restore depleted NAD⁺, mitochondrial energy substrate, or trophic factors for surviving interneurons. Does not reverse A1 astrocyte polarisation directly — reduces the microglial signals driving it, allowing A2 recovery over time.</td>
-          <td>Does not clear pathological autoantibodies against SST-14 interneuron surface receptors. Does not directly suppress the cytokine-driven NF-&#954;B CREB suppression operating at the transcriptional level. Does not reduce the IDO1 excitotoxic quinolinic acid production.</td>
+          <td data-label="Feature"><strong>What it does not address</strong></td>
+          <td data-label="IMIG / IVIG">Does not restore depleted NAD⁺, mitochondrial energy substrate, or trophic factors for surviving interneurons. Does not reverse A1 astrocyte polarisation directly — reduces the microglial signals driving it, allowing A2 recovery over time.</td>
+          <td data-label="MSC Therapy">Does not clear pathological autoantibodies against SST-14 interneuron surface receptors. Does not directly suppress the cytokine-driven NF-&#954;B CREB suppression operating at the transcriptional level. Does not reduce the IDO1 excitotoxic quinolinic acid production.</td>
         </tr>
         <tr>
-          <td><strong>Evidence base in ASD</strong></td>
-          <td>Rossignol &amp; Frye 2021 meta-analysis (n=46 meta-analysis, 27 publications); Fourie &amp; Armstrong 2024 IMIG case report; multiple prospective and retrospective studies.</td>
-          <td>Preliminary — several small open-label trials showing safety signals and modest behavioural improvements. No published RCT in ASD as of 2025. Larger controlled studies underway.</td>
+          <td data-label="Feature"><strong>Evidence base in ASD</strong></td>
+          <td data-label="IMIG / IVIG">Rossignol &amp; Frye 2021 meta-analysis (n=46 meta-analysis, 27 publications); Fourie &amp; Armstrong 2024 IMIG case report; multiple prospective and retrospective studies.</td>
+          <td data-label="MSC Therapy">Preliminary — several small open-label trials showing safety signals and modest behavioural improvements. No published RCT in ASD as of 2025. Larger controlled studies underway.</td>
         </tr>
         <tr>
-          <td><strong>Cost and access</strong></td>
-          <td>IMIG: approximately $50–80 per treatment (NBI Intragam / Beriglobin equivalent). Monthly outpatient administration. Scalable globally including resource-limited settings.</td>
-          <td>Substantially higher — typically $5,000–$20,000 per treatment course. Requires specialised cell therapy facility. Access currently limited to research centres and private clinics.</td>
+          <td data-label="Feature"><strong>Cost and access</strong></td>
+          <td data-label="IMIG / IVIG">IMIG: approximately $50–80 per treatment (NBI Intragam / Beriglobin equivalent). Monthly outpatient administration. Scalable globally including resource-limited settings.</td>
+          <td data-label="MSC Therapy">Substantially higher — typically $5,000–$20,000 per treatment course. Requires specialised cell therapy facility. Access currently limited to research centres and private clinics.</td>
         </tr>
       </tbody>
     </table>
