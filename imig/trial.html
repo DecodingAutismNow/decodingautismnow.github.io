@@ -84,6 +84,15 @@ body { background:var(--bg); font-family:'Source Serif 4',Georgia,serif; color:v
 .endpoint-table td { padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:top; line-height:1.55; }
 .endpoint-table tr:last-child td { border-bottom:none; }
 .endpoint-table tr:nth-child(even) td { background:#faf7f2; }
+@media (max-width:700px){
+  .endpoint-table, .endpoint-table tbody, .endpoint-table tr, .endpoint-table td { display:block; width:100%; box-sizing:border-box; }
+  .endpoint-table thead { display:none; }
+  .endpoint-table tr { border:1px solid var(--rule); border-radius:6px; margin:0 0 14px; background:#fff; overflow:hidden; }
+  .endpoint-table td { border-bottom:none; padding:8px 14px; }
+  .endpoint-table td:first-child { padding-top:12px; }
+  .endpoint-table td:last-child { padding-bottom:12px; color:#3d4560; }
+  .endpoint-table tr:nth-child(even) td { background:transparent; }
+}
 .ep-primary { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; padding:3px 8px; border-radius:3px; background:rgba(30,107,114,0.10); color:var(--teal); }
 .ep-secondary { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; padding:3px 8px; border-radius:3px; background:rgba(200,146,58,0.10); color:var(--gold); }
 
@@ -308,27 +317,27 @@ html { background:#0f2342;  background: #0f2342; }
     <div class="design-box-title">Proposed IMIG for Autism Controlled Pilot Study — Design Framework</div>
     <div class="design-row">
       <div class="design-key">Phase</div>
-      <div class="design-val">Controlled pilot — safety, preliminary efficacy, and biomarker validation in a defined subpopulation</div>
+      <div class="design-val">Biomarker-stratified pilot — feasibility, safety, and biomarker validation in a defined subpopulation, with planned arms of 20–25 children each</div>
     </div>
     <div class="design-row">
       <div class="design-key">Study design</div>
-      <div class="design-val">Randomised, double-blind, placebo-controlled. Parallel arms: IMIG (0.2 mL/kg monthly) vs. matched volume saline intramuscular injection</div>
+      <div class="design-val"><strong>Stratified by biomarker-defined state, not a single randomised comparison.</strong> <strong>IMIG arm:</strong> State 1, and State 2 as a first step, IMIG plus adjuncts. <strong>MSC arm:</strong> State 2 if the response to immunoglobulin is incomplete, and State 3. <strong>Combined / exosome exploration:</strong> IMIG plus MSC, or a cell-free MSC-exosome pilot arm. <strong>Control groups:</strong> an adjunct-only arm and a screen-negative observational group, which tests whether the response is specific to biomarker-selected children. The design is a feasibility and mechanistic framework that needs ethics approval and power calibration before launch.</div>
     </div>
     <div class="design-row">
       <div class="design-key">Population</div>
-      <div class="design-val"><strong>Children aged 3–12, ASD (DSM-5)</strong> with documented neuroimmune markers at screening: elevated IFN-γ, TNF-α, or IL-6; IgG subclass deficiency; elevated kynurenine/tryptophan ratio; or anti-brain autoantibodies. Regression phenotype prioritised in stratification.</div>
+      <div class="design-val"><strong>Children aged 3–12, ASD (DSM-5)</strong> with documented neuroimmune markers at screening: two or more core cytokines elevated; elevated plasma kynurenine/tryptophan ratio (working cut above 0.05); or neural autoantibodies. Fasting lactate:pyruvate (working threshold 25) separates State 1 (25 or below) from State 2 bioenergetic strain (above 25). All cut-offs are exploratory and require validation. Regression phenotype prioritised in stratification.</div>
     </div>
     <div class="design-row">
       <div class="design-key">Treatment duration</div>
-      <div class="design-val"><strong>6 months minimum.</strong> Derived from the SST-14 transcriptional recovery timeline: sustained NF-κB suppression (allowing CREB to reliably out-compete NF-κB for CBP at the SST-14 gene promoter) and CREB/BDNF-dependent plasticity restoration each require weeks of consistently reduced immune activation. Six months provides the minimum window to observe meaningful cascade-level change. See the <a href="mechanism.html">Mechanism page</a> for the full rationale.</div>
+      <div class="design-val"><strong>6 months minimum, up to 24 months in the IMIG arm.</strong> Derived from the SST-14 transcriptional recovery timeline: sustained NF-κB suppression (allowing CREB to reliably out-compete NF-κB for CBP at the SST-14 gene promoter) and CREB/BDNF-dependent plasticity restoration each require weeks of consistently reduced immune activation. Six months provides the minimum window to observe meaningful cascade-level change. See the <a href="mechanism.html">Mechanism page</a> for the full rationale.</div>
     </div>
     <div class="design-row">
       <div class="design-key">Dose &amp; schedule</div>
-      <div class="design-val">IMIG 0.2 mL/kg (16% IgG formulation) intramuscularly, once monthly. Derived from the Fourie &amp; Armstrong 2024 case report protocol, which established preliminary safety and dosing parameters.</div>
+      <div class="design-val">IMIG 0.2 mL/kg (16% IgG formulation) intramuscularly, once monthly, with the adjunct metabolic protocol running concurrently. Derived from the Fourie &amp; Armstrong 2024 case report protocol, which established preliminary safety and dosing parameters and used a 4–6 weekly interval.</div>
     </div>
     <div class="design-row">
-      <div class="design-key">Follow-up</div>
-      <div class="design-val">3-month post-treatment follow-up to assess durability of response and document any loss-of-effect pattern — directly testing whether IMIG's sustained profile produces more durable gains than the IVIG discontinuation data predicts</div>
+      <div class="design-key">Assessments &amp; oversight</div>
+      <div class="design-val">Biomarkers, neuropeptides (oxytocin, VIP, secretin) and behavioural scales at baseline, 3 months and 6 months. All arms overseen by an independent data and safety monitoring board.</div>
     </div>
   </div>
 
@@ -353,28 +362,38 @@ html { background:#0f2342;  background: #0f2342; }
     <tbody>
       <tr>
         <td><strong>ABC-Irritability Subscale</strong> (Aberrant Behaviour Checklist)</td>
-        <td><span class="ep-primary">Primary</span></td>
+        <td><span class="ep-secondary">Behavioural</span></td>
         <td>Established precedent from IVIG literature — enables direct comparison with Rossignol &amp; Frye 2021 meta-analysis effect sizes. FDA-recognised for ASD trials.</td>
       </tr>
       <tr>
         <td><strong>Pro-inflammatory cytokines</strong> — IFN-γ, TNF-α, IL-6</td>
-        <td><span class="ep-secondary">Secondary</span></td>
+        <td><span class="ep-secondary">Biomarker</span></td>
         <td>Direct measure of IDO1 upstream drivers. Reduction confirms mechanism of action. Correlates with clinical response in prior IVIG studies.</td>
       </tr>
       <tr>
         <td><strong>Kynurenine/tryptophan ratio</strong></td>
-        <td><span class="ep-secondary">Secondary</span></td>
+        <td><span class="ep-secondary">Biomarker</span></td>
         <td>Direct measure of IDO1 activity and kynurenine pathway flux. A reduction confirms upstream cascade suppression, not merely symptomatic improvement.</td>
       </tr>
       <tr>
         <td><strong>Social Responsiveness Scale (SRS-2)</strong></td>
-        <td><span class="ep-secondary">Secondary</span></td>
+        <td><span class="ep-secondary">Behavioural</span></td>
         <td>Standardised measure of social communication and interaction. Sensitive to change in intervention trials and clinically meaningful to families.</td>
       </tr>
       <tr>
         <td><strong>Vineland Adaptive Behaviour Scales</strong></td>
-        <td><span class="ep-secondary">Secondary</span></td>
+        <td><span class="ep-secondary">Behavioural</span></td>
         <td>Functional independence measure — captures real-world skill acquisition and regression, particularly relevant for the regression phenotype subgroup.</td>
+      </tr>
+      <tr>
+        <td><strong>Oxytocin, VIP and secretin</strong></td>
+        <td><span class="ep-secondary">Biomarker</span></td>
+        <td>Neuropeptide cascade readout. Tests whether restoring the somatostatin signal is followed by recovery of the downstream peptides the cascade model links to it.</td>
+      </tr>
+      <tr>
+        <td><strong>Lactate:pyruvate ratio</strong> (and ATP in the MSC arm)</td>
+        <td><span class="ep-secondary">Biomarker</span></td>
+        <td>Bioenergetic readout for State 2, with a working threshold of 25 that still requires validation.</td>
       </tr>
       <tr>
         <td><strong>Safety &amp; tolerability</strong> — adverse events, injection site reactions, full blood count, immunoglobulin levels</td>
